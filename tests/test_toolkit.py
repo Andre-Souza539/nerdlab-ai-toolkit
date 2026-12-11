@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import install
+import update
 import validate
 
 
@@ -76,6 +77,69 @@ class InstallationTests(unittest.TestCase):
                                  (destination / name / "SKILL.md").read_bytes())
 
 
+class UpdateTests(unittest.TestCase):
+    def test_preview_and_apply_preserve_customized_skills_in_backup(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            source = root / "source"
+            for name in ("existing", "new"):
+                (source / name).mkdir(parents=True)
+                (source / name / "SKILL.md").write_text("new version", encoding="utf-8")
+            workspace = root / "workspace"
+            target = workspace / ".github" / "skills"
+            (target / "existing").mkdir(parents=True)
+            (target / "existing" / "SKILL.md").write_text("custom version", encoding="utf-8")
+            (target / "existing" / "custom.txt").write_text("keep", encoding="utf-8")
+            (target / "unrelated").mkdir()
+            (target / "unrelated" / "SKILL.md").write_text("unrelated", encoding="utf-8")
+
+            plan = update.plan_update(source, workspace, "copilot")
+            self.assertEqual([item[2] for item in plan], ["alterada", "nova"])
+            self.assertEqual((target / "existing" / "SKILL.md").read_text(encoding="utf-8"), "custom version")
+            self.assertFalse((workspace / ".nerdlab-ai-toolkit-backups").exists())
+
+            update.apply_update(plan, workspace)
+            backups = list((workspace / ".nerdlab-ai-toolkit-backups").iterdir())
+            self.assertEqual(len(backups), 1)
+            self.assertEqual((backups[0] / "existing" / "SKILL.md").read_text(encoding="utf-8"), "custom version")
+            self.assertEqual((backups[0] / "existing" / "custom.txt").read_text(encoding="utf-8"), "keep")
+            self.assertEqual((target / "existing" / "SKILL.md").read_text(encoding="utf-8"), "new version")
+            self.assertEqual((target / "new" / "SKILL.md").read_text(encoding="utf-8"), "new version")
+            self.assertEqual((target / "unrelated" / "SKILL.md").read_text(encoding="utf-8"), "unrelated")
+            self.assertTrue(all(item[2] == "inalterada" for item in update.plan_update(source, workspace, "copilot")))
+
+    def test_rejects_missing_or_unrelated_installation(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            source = root / "source" / "sample"
+            source.mkdir(parents=True)
+            (source / "SKILL.md").write_text("source", encoding="utf-8")
+            workspace = root / "workspace"
+            workspace.mkdir()
+            with self.assertRaises(ValueError):
+                update.plan_update(source.parent, workspace, "agents")
+            (workspace / ".agents" / "skills" / "other").mkdir(parents=True)
+            with self.assertRaises(ValueError):
+                update.plan_update(source.parent, workspace, "agents")
+
+    def test_cli_preview_then_update_existing_installation(self):
+        with tempfile.TemporaryDirectory() as temp:
+            workspace = Path(temp)
+            install.install(ROOT / "skills", workspace, "agents")
+            target = workspace / ".agents" / "skills" / "nl-product-idea" / "SKILL.md"
+            target.write_text("custom", encoding="utf-8")
+            command = [sys.executable, str(ROOT / "scripts" / "update.py"),
+                       "--platform", "agents", "--workspace", temp]
+            preview = subprocess.run(command, capture_output=True)
+            self.assertEqual(preview.returncode, 0, preview.stderr)
+            self.assertEqual(target.read_text(encoding="utf-8"), "custom")
+            applied = subprocess.run(command + ["--apply"], capture_output=True)
+            self.assertEqual(applied.returncode, 0, applied.stderr)
+            self.assertEqual(target.read_bytes(), (ROOT / "skills" / "nl-product-idea" / "SKILL.md").read_bytes())
+            backups = list((workspace / ".nerdlab-ai-toolkit-backups").iterdir())
+            self.assertEqual((backups[0] / "nl-product-idea" / "SKILL.md").read_text(encoding="utf-8"), "custom")
+
+
 class ValidationTests(unittest.TestCase):
     def test_valid_yaml_and_invalid_metadata(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -106,3 +170,4 @@ class ValidationTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

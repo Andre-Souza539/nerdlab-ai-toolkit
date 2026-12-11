@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Design tokens v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "colors", "typography", "spacing", "breakpoints"],
+  "properties": {
+    "version": {"const": "1.0"},
+    "colors": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"pattern": "^[a-z][a-z0-9-]*$"},
+      "additionalProperties": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"}
+    },
+    "typography": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"pattern": "^[a-z][a-z0-9-]*$"},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["family", "size_px", "weight", "line_height"],
+        "properties": {
+          "family": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9 -]{0,80}$"},
+          "size_px": {"type": "number", "exclusiveMinimum": 0},
+          "weight": {"type": "integer", "minimum": 100, "maximum": 900, "multipleOf": 100},
+          "line_height": {"type": "number", "exclusiveMinimum": 0}
+        }
+      }
+    },
+    "spacing": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"pattern": "^[a-z][a-z0-9-]*$"},
+      "additionalProperties": {"type": "number", "minimum": 0}
+    },
+    "breakpoints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mobile_max_px", "tablet_max_px"],
+      "properties": {
+        "mobile_max_px": {"type": "integer", "minimum": 1},
+        "tablet_max_px": {"type": "integer", "minimum": 1}
+      }
+    }
+  }
+}

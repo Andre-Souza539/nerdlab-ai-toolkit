@@ -1,0 +1,158 @@
+{
+  "title": "Site profissional - modelo inicial",
+  "type": "page",
+  "version": "0.4",
+  "page_settings": [],
+  "content": [
+    {
+      "id": "a1000001",
+      "elType": "container",
+      "isInner": false,
+      "settings": {
+        "content_width": "boxed",
+        "flex_direction": "column",
+        "background_background": "classic",
+        "background_color": "#10213A",
+        "padding": {"unit": "px", "top": "80", "right": "24", "bottom": "80", "left": "24", "isLinked": false},
+        "html_tag": "section"
+      },
+      "elements": [
+        {
+          "id": "a1000002",
+          "elType": "widget",
+          "widgetType": "heading",
+          "isInner": false,
+          "settings": {
+            "title": "Conhecimento para construir seu próximo passo",
+            "header_size": "h1",
+            "title_color": "#FFFFFF"
+          },
+          "elements": []
+        },
+        {
+          "id": "a1000003",
+          "elType": "widget",
+          "widgetType": "text-editor",
+          "isInner": false,
+          "settings": {
+            "editor": "<p>Apresente aqui seu trabalho, seu público e a transformação que deseja proporcionar.</p>",
+            "text_color": "#FFFFFF"
+          },
+          "elements": []
+        },
+        {
+          "id": "a1000004",
+          "elType": "widget",
+          "widgetType": "image",
+          "isInner": false,
+          "settings": [],
+          "elements": []
+        },
+        {
+          "id": "a1000020",
+          "elType": "widget",
+          "widgetType": "button",
+          "isInner": false,
+          "settings": {
+            "text": "Conheça os cursos",
+            "link": {"url": "#cursos", "is_external": "", "nofollow": ""},
+            "button_text_color": "#10213A",
+            "background_color": "#F8FAFC"
+          },
+          "elements": []
+        }
+      ]
+    },
+    {
+      "id": "a1000005",
+      "elType": "container",
+      "isInner": false,
+      "settings": {
+        "content_width": "boxed",
+        "flex_direction": "column",
+        "_element_id": "cursos",
+        "background_background": "classic",
+        "background_color": "#F1F5F9",
+        "padding": {"unit": "px", "top": "64", "right": "24", "bottom": "64", "left": "24", "isLinked": false},
+        "html_tag": "section"
+      },
+      "elements": [
+        {
+          "id": "a1000006",
+          "elType": "widget",
+          "widgetType": "heading",
+          "isInner": false,
+          "settings": {"title": "Conheça os cursos", "header_size": "h2", "title_color": "#10213A"},
+          "elements": []
+        },
+        {
+          "id": "a1000007",
+          "elType": "container",
+          "isInner": true,
+          "settings": {
+            "content_width": "full",
+            "flex_direction": "row",
+            "flex_direction_mobile": "column",
+            "flex_gap": {"column": "24", "row": "24", "unit": "px", "isLinked": true}
+          },
+          "elements": [
+            {
+              "id": "a1000008",
+              "elType": "container",
+              "isInner": true,
+              "settings": {
+                "content_width": "full",
+                "width": {"unit": "%", "size": 31},
+                "width_mobile": {"unit": "%", "size": 100},
+                "background_background": "classic",
+                "background_color": "#FFFFFF",
+                "padding": {"unit": "px", "top": "24", "right": "24", "bottom": "24", "left": "24", "isLinked": true}
+              },
+              "elements": [
+                {"id": "a1000009", "elType": "widget", "widgetType": "image", "isInner": false, "settings": [], "elements": []},
+                {"id": "a1000010", "elType": "widget", "widgetType": "heading", "isInner": false, "settings": {"title": "Curso 1", "header_size": "h3", "title_color": "#10213A"}, "elements": []},
+                {"id": "a1000011", "elType": "widget", "widgetType": "text-editor", "isInner": false, "settings": {"editor": "<p>Descreva o curso e sua disponibilidade quando definidos.</p>", "text_color": "#334155"}, "elements": []}
+              ]
+            },
+            {
+              "id": "a1000012",
+              "elType": "container",
+              "isInner": true,
+              "settings": {
+                "content_width": "full",
+                "width": {"unit": "%", "size": 31},
+                "width_mobile": {"unit": "%", "size": 100},
+                "background_background": "classic",
+                "background_color": "#FFFFFF",
+                "padding": {"unit": "px", "top": "24", "right": "24", "bottom": "24", "left": "24", "isLinked": true}
+              },
+              "elements": [
+                {"id": "a1000013", "elType": "widget", "widgetType": "image", "isInner": false, "settings": [], "elements": []},
+                {"id": "a1000014", "elType": "widget", "widgetType": "heading", "isInner": false, "settings": {"title": "Curso 2", "header_size": "h3", "title_color": "#10213A"}, "elements": []},
+                {"id": "a1000015", "elType": "widget", "widgetType": "text-editor", "isInner": false, "settings": {"editor": "<p>Descreva o curso e sua disponibilidade quando definidos.</p>", "text_color": "#334155"}, "elements": []}
+              ]
+            },
+            {
+              "id": "a1000016",
+              "elType": "container",
+              "isInner": true,
+              "settings": {
+                "content_width": "full",
+                "width": {"unit": "%", "size": 31},
+                "width_mobile": {"unit": "%", "size": 100},
+                "background_background": "classic",
+                "background_color": "#FFFFFF",
+                "padding": {"unit": "px", "top": "24", "right": "24", "bottom": "24", "left": "24", "isLinked": true}
+              },
+              "elements": [
+                {"id": "a1000017", "elType": "widget", "widgetType": "image", "isInner": false, "settings": [], "elements": []},
+                {"id": "a1000018", "elType": "widget", "widgetType": "heading", "isInner": false, "settings": {"title": "Curso 3", "header_size": "h3", "title_color": "#10213A"}, "elements": []},
+                {"id": "a1000019", "elType": "widget", "widgetType": "text-editor", "isInner": false, "settings": {"editor": "<p>Descreva o curso e sua disponibilidade quando definidos.</p>", "text_color": "#334155"}, "elements": []}
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

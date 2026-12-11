@@ -1,0 +1,349 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contato — NerdLab | Engenharia de Software e Arquitetura Digital</title>
+  <meta name="description" content="Entre em contato com a equipe técnica da NerdLab para solicitar diagnóstico ou orçamento.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#0453CD',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#000000',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B1B1D',
+        'light-on-primary-container': '#E2E2E3',
+        'light-secondary': '#0453CD',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EEF0FF',
+        'light-on-secondary-container': '#002B73',
+        'light-tertiary': '#303032',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FA',
+        'light-on-background': '#1A1C1D',
+        'light-surface': '#F9F9FA',
+        'light-surface-dim': '#DADADB',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3F4',
+        'light-surface-container': '#EEEEEF',
+        'light-surface-container-high': '#E8E8E9',
+        'light-surface-container-highest': '#E2E2E3',
+        'light-on-surface': '#1A1C1D',
+        'light-surface-variant': '#E4E1E6',
+        'light-on-surface-variant': '#47464A',
+        'light-outline': '#737277',
+        'light-outline-variant': '#C8C6CA',
+        'dark-primary': '#C8C6C8',
+        'dark-on-primary': '#303032',
+        'dark-primary-container': '#111113',
+        'dark-on-primary-container': '#E2E2E3',
+        'dark-secondary': '#B2C5FF',
+        'dark-on-secondary': '#002B73',
+        'dark-secondary-container': '#0453CD',
+        'dark-on-secondary-container': '#EEF0FF',
+        'dark-tertiary': '#CEC4C2',
+        'dark-on-tertiary': '#342F2E',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121415',
+        'dark-on-background': '#E2E2E3',
+        'dark-surface': '#121415',
+        'dark-surface-dim': '#121415',
+        'dark-surface-bright': '#37393A',
+        'dark-surface-container-lowest': '#0C0E0F',
+        'dark-surface-container-low': '#1A1C1D',
+        'dark-surface-container': '#1E2021',
+        'dark-surface-container-high': '#282A2B',
+        'dark-surface-container-highest': '#333536',
+        'dark-on-surface': '#E2E2E3',
+        'dark-surface-variant': '#47464A',
+        'dark-on-surface-variant': '#C8C6CA',
+        'dark-outline': '#919095',
+        'dark-outline-variant': '#47464A',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"IBM Plex Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+
+  <!-- COMPONENT: site-header -->
+
+  <main id="conteudo-principal" class="flex-1">
+    <!-- Apresentação da página -->
+    <section aria-labelledby="contato-heading" class="border-b border-light-outline-variant bg-light-surface">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-lg lg:px-gutter-xl py-section-sm lg:py-section-lg flex flex-col gap-gutter-md">
+        <span class="font-label text-label-md text-light-secondary" data-design-text-token="label-md">CONTATO</span>
+        <!-- COMPONENT: typography-display -->
+        <h1 id="contato-heading" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">Fale com a equipe da NerdLab.</h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+          Compartilhe o contexto da sua empresa e o escopo desejado para avaliarmos a melhor abordagem técnica.
+        </p>
+      </div>
+    </section>
+
+    <!-- Formulário e Informações de Contato -->
+    <section aria-label="Formulário e canais de atendimento" class="bg-light-surface-container-lowest">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-lg lg:px-gutter-xl py-section-sm lg:py-section-lg">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Formulário de contato com validação visual -->
+          <div class="lg:col-span-7 border border-light-outline-variant rounded-sm bg-light-surface p-gutter-lg md:p-gutter-xl">
+            <form id="contact-form" novalidate class="flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs border-b border-light-outline-variant pb-gutter-md">
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Enviar solicitação</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  Campos obrigatórios estão marcados com asterisco (*).
+                </p>
+              </div>
+
+              <!-- Feedback de validação geral -->
+              <div id="form-feedback" class="hidden p-gutter-md rounded-sm border" role="status" aria-live="polite"></div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+                <!-- COMPONENT: input-field-text -->
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                  <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Nome completo *</span>
+                  <input id="field-name" name="name" type="text" required autocomplete="name" placeholder="Ex.: Mariana Souza" aria-describedby="hint-name error-name" class="w-full px-gutter-md py-3 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md placeholder:text-light-outline focus:border-light-secondary focus:ring-2 focus:ring-light-secondary/20 focus:outline-none transition-colors duration-state-change">
+                  <span id="hint-name" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Seu nome para contato.</span>
+                  <span id="error-name" role="alert" class="hidden font-body text-body-sm text-light-error items-center gap-gutter-xs" data-design-text-token="body-sm">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">error</span>
+                    <span>Informe seu nome completo.</span>
+                  </span>
+                </label>
+
+                <!-- COMPONENT: input-field-text -->
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                  <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Empresa</span>
+                  <input id="field-company" name="company" type="text" autocomplete="organization" placeholder="Nome da empresa" class="w-full px-gutter-md py-3 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md placeholder:text-light-outline focus:border-light-secondary focus:ring-2 focus:ring-light-secondary/20 focus:outline-none transition-colors duration-state-change">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Opcional para identificação.</span>
+                </label>
+              </div>
+
+              <!-- COMPONENT: input-field-icon -->
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">E-mail corporativo *</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">mail</span>
+                  <input id="field-email" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="nome@empresa.com.br" aria-describedby="hint-email error-email" class="w-full pl-10 pr-gutter-md py-3 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md placeholder:text-light-outline focus:border-light-secondary focus:ring-2 focus:ring-light-secondary/20 focus:outline-none transition-colors duration-state-change">
+                </div>
+                <span id="hint-email" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Usado apenas para retorno do atendimento.</span>
+                <span id="error-email" role="alert" class="hidden font-body text-body-sm text-light-error items-center gap-gutter-xs" data-design-text-token="body-sm">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">error</span>
+                  <span>Digite um endereço de e-mail válido.</span>
+                </span>
+              </label>
+
+              <!-- COMPONENT: input-field-textarea -->
+              <label data-component-id="input-field-textarea" data-component-type="input-field" data-component-variant="textarea" class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Resumo da demanda *</span>
+                <textarea id="field-message" name="message" rows="4" required placeholder="Descreva brevemente o contexto técnico ou objetivo do projeto." aria-describedby="error-message" class="w-full px-gutter-md py-3 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md placeholder:text-light-outline focus:border-light-secondary focus:ring-2 focus:ring-light-secondary/20 focus:outline-none transition-colors duration-state-change"></textarea>
+                <span id="error-message" role="alert" class="hidden font-body text-body-sm text-light-error items-center gap-gutter-xs" data-design-text-token="body-sm">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">error</span>
+                  <span>Descreva brevemente sua demanda (mínimo de 10 caracteres).</span>
+                </span>
+              </label>
+
+              <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs">
+                <!-- COMPONENT: button-primary -->
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-sm bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary focus-visible:ring-offset-2 transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Validar e enviar solicitação</span>
+                </button>
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Template estático: validação local apenas.</span>
+              </div>
+            </form>
+          </div>
+
+          <!-- Informações de contato e redes sociais -->
+          <aside class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <div class="p-gutter-lg border border-light-outline-variant rounded-sm bg-light-surface flex flex-col gap-gutter-md">
+              <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Canais diretos</h2>
+              <dl class="flex flex-col gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs border-b border-light-outline-variant pb-gutter-sm">
+                  <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">E-MAIL</dt>
+                  <dd class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">[Placeholder: contato@nerdlab.exemplo]</dd>
+                </div>
+                <div class="flex flex-col gap-gutter-xs border-b border-light-outline-variant pb-gutter-sm">
+                  <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">TELEFONE / WHATSAPP</dt>
+                  <dd class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">[Placeholder: +55 (00) 00000-0000]</dd>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">HORÁRIO DE ATENDIMENTO</dt>
+                  <dd class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">[Placeholder: Segunda a sexta, 9h às 18h]</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="p-gutter-lg border border-light-outline-variant rounded-sm bg-light-surface flex flex-col gap-gutter-md">
+              <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Redes sociais</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Acompanhe atualizações técnicas e repositórios públicos da NerdLab.
+              </p>
+              <!-- COMPONENT: social-links-buttons -->
+              <div data-component-id="social-links-buttons" data-component-type="navigation" data-component-variant="buttons" class="flex flex-wrap items-center gap-gutter-md">
+                <a href="#" aria-label="LinkedIn da NerdLab" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-on-surface hover:border-light-secondary hover:text-light-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary focus-visible:ring-offset-2 transition-colors duration-state-change" data-design-text-token="label-md">
+                  <span>LinkedIn</span>
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">north_east</span>
+                </a>
+                <a href="#" aria-label="GitHub da NerdLab" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-on-surface hover:border-light-secondary hover:text-light-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary focus-visible:ring-offset-2 transition-colors duration-state-change" data-design-text-token="label-md">
+                  <span>GitHub</span>
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">north_east</span>
+                </a>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- COMPONENT: site-footer -->
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var nav = document.getElementById('mobile-nav');
+      if (toggle && nav) {
+        toggle.addEventListener('click', function () {
+          var expanded = toggle.getAttribute('aria-expanded') === 'true';
+          toggle.setAttribute('aria-expanded', String(!expanded));
+          nav.classList.toggle('hidden');
+          nav.classList.toggle('flex');
+        });
+      }
+
+      var form = document.getElementById('contact-form');
+      if (!form) return;
+
+      var nameInput = document.getElementById('field-name');
+      var emailInput = document.getElementById('field-email');
+      var msgInput = document.getElementById('field-message');
+      var errorName = document.getElementById('error-name');
+      var errorEmail = document.getElementById('error-email');
+      var errorMsg = document.getElementById('error-message');
+      var feedback = document.getElementById('form-feedback');
+
+      function setFieldState(input, errorEl, isValid) {
+        if (!input || !errorEl) return;
+        if (isValid) {
+          input.removeAttribute('aria-invalid');
+          input.classList.remove('border-light-error');
+          input.classList.add('border-light-outline-variant');
+          errorEl.classList.add('hidden');
+          errorEl.classList.remove('flex');
+        } else {
+          input.setAttribute('aria-invalid', 'true');
+          input.classList.remove('border-light-outline-variant');
+          input.classList.add('border-light-error');
+          errorEl.classList.remove('hidden');
+          errorEl.classList.add('flex');
+        }
+      }
+
+      function validateEmail(value) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var validName = nameInput.value.trim().length >= 2;
+        var validEmail = validateEmail(emailInput.value);
+        var validMsg = msgInput.value.trim().length >= 10;
+
+        setFieldState(nameInput, errorName, validName);
+        setFieldState(emailInput, errorEmail, validEmail);
+        setFieldState(msgInput, errorMsg, validMsg);
+
+        feedback.classList.remove('hidden', 'bg-light-error-container', 'text-light-on-error-container', 'border-light-error', 'bg-success-container', 'text-on-success-container', 'border-success');
+
+        if (!validName || !validEmail || !validMsg) {
+          feedback.classList.add('bg-light-error-container', 'text-light-on-error-container', 'border-light-error');
+          feedback.innerHTML = '<p class="font-body text-body-sm">Revise os campos destacados antes de continuar.</p>';
+          return;
+        }
+
+        feedback.classList.add('bg-success-container', 'text-on-success-container', 'border-success');
+        feedback.innerHTML = '<p class="font-body text-body-sm">Campos validados no navegador. Este starter não possui integração de envio ativa; conecte o formulário ao seu backend ou plugin.</p>';
+      });
+    })();
+  </script>
+
+
+</body></html>

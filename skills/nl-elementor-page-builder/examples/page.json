@@ -1,0 +1,15 @@
+{
+  "version": "1.0",
+  "title": "Página de exemplo",
+  "sections": [
+    {
+      "background": "white",
+      "padding": {"desktop": "large", "mobile": "medium"},
+      "items": [
+        {"component": "title", "level": "h1", "text": "Bem-vindo"},
+        {"component": "body", "text": "Um texto demonstrativo para a página."},
+        {"component": "primary-button", "text": "Saiba mais", "url": "https://example.com/"}
+      ]
+    }
+  ]
+}

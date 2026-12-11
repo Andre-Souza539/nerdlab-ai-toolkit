@@ -7,3 +7,7 @@
 5. Descreva alterações e limitações no changelog quando apropriado. Não inclua segredos, dados pessoais sem permissão ou material sem direitos de uso.
 
 As contribuições são disponibilizadas sob a [licença MIT](LICENSE).
+
+## Fonte e instalações
+
+Altere e valide a fonte neste repositório sem sincronizar automaticamente skills instaladas em outros projetos. Uma contribuição não precisa atualizar nenhuma instalação externa para ser concluída. Instalação ou atualização deve ser solicitada separadamente pelo usuário, com destino explícito; os testes dessas ferramentas usam diretórios temporários isolados.

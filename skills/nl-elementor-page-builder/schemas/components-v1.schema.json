@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Design components v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "components"],
+  "properties": {
+    "version": {"const": "1.0"},
+    "components": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"pattern": "^[a-z][a-z0-9-]*$"},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "color", "typography"],
+        "properties": {
+          "type": {"enum": ["heading", "paragraph", "button"]},
+          "color": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+          "typography": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+          "background": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"}
+        }
+      }
+    }
+  }
+}

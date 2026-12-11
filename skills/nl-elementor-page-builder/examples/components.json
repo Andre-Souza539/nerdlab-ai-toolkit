@@ -1,0 +1,8 @@
+{
+  "version": "1.0",
+  "components": {
+    "title": {"type": "heading", "color": "ink", "typography": "body"},
+    "body": {"type": "paragraph", "color": "ink", "typography": "body"},
+    "primary-button": {"type": "button", "color": "white", "background": "brand", "typography": "body"}
+  }
+}

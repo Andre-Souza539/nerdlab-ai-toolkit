@@ -1,0 +1,24 @@
+---
+name: nl-wordpress-page-json
+description: Gera arquivos de páginas Elementor e lote opcional SynapseWP a partir de copy e design aprovados, com manual de importação manual. Use sem alterar o WordPress.
+---
+# Páginas Elementor em JSON e importação manual
+
+## Objetivo e entradas
+Receba o planejamento e a copy aprovados, projeto visual ou handoff, páginas, títulos, slugs propostos, recursos disponíveis e destino local. Reaproveite `nl-elementor-site-design` e sua referência de conversão quando disponíveis; não implemente outro conversor. Uma imagem ou link do Figma não garante acesso aos detalhes nem fornece JSON Elementor automaticamente. Se faltar detalhe indispensável, peça-o; para informações não essenciais, marque pendências sem inventar.
+
+Quando houver design system aprovado, considere usar `nl-elementor-page-builder` para gerar templates locais a partir de especificações versionadas. Sua versão inicial suporta títulos, parágrafos, botões e um subconjunto de estilo; registre o que não foi traduzido e não prometa fidelidade integral. O restante deste fluxo continua aplicável ao manual e ao SynapseWP.
+
+## Fluxo
+1. Identifique origem e estado de aprovação de cada página, seções, texto, links, imagens, tipografia, responsividade e dependências. Diferencie mockup, arquivo local e site real. Se não houver design aprovado, ofereça adaptar a base institucional de `nl-wordpress-site-starter` ou aguarde a decisão; não apresente uma adaptação como reprodução fiel do mockup.
+2. Gere um JSON Elementor nativo `type: page` por página, com `title`, `version`, `page_settings` e `content`, usando containers e widgets editáveis e IDs únicos. Traduza o projeto conforme a referência de `nl-elementor-site-design`; não coloque a página inteira em widget HTML, execute scripts do projeto ou finja que formulário/menu estão funcionais. Separe header/footer quando solicitados; não os inclua em cada página Full Width nem os trate como modelos globais.
+   Aplique um baseline visual mínimo para evitar páginas genéricas: hero com hierarquia clara (título, subtítulo, CTA), pelo menos uma seção de prova/benefício com cards consistentes, seção de conteúdo principal com ritmo de espaçamento e uma seção final de ação. Garanta consistência de tipografia, escala de espaçamento, contraste e alinhamento em desktop e mobile.
+3. Valide sintaxe, hierarquia, conteúdo, IDs, links e dependências. Relacione por página seções de origem e widgets, versões e limitações; testes locais não comprovam aparência ou compatibilidade no destino. Não invente IDs de mídia. Os arquivos locais de imagem não são empacotados no JSON gratuito; confirme direitos e registre a associação pendente. Se existir `outputs/<projeto>/imagens/manifesto-assets.json`, consuma esse manifesto para mapear cada peça aprovada à seção/widget correto no relatório de importação.
+4. Quando disponíveis, use os scripts da `nl-elementor-site-design` para converter cada template nativo em JSON SynapseWP v1 de **página nova em rascunho**, com títulos e slugs distintos e `full-width` quando usar modelos globais. Para várias páginas compatíveis use `synapsewp_batch.py`, preservando JSONs individuais. Esses scripts partem de JSON Elementor já construído, não convertem Figma ou HTML. Falha ou ausência de dependência deve ser informada, sem declarar lote pronto.
+5. Salve arquivos novos em `outputs/<projeto>/paginas/` e, se solicitados, componentes em `modelos/`; mantenha originais e arquivos existentes intactos. Para um ZIP de biblioteca com header/footer, quando solicitado e disponível, reutilize `nl-wordpress-site-starter/scripts/elementor_library_bundle.py`; não misture componentes ao lote SynapseWP de páginas. Em `outputs/<projeto>/` crie um manual de importação específico com nome novo, baseado na [referência de importação](references/importacao-manual.md): liste cada arquivo e formato, títulos e slugs propostos, caminho do lote ou JSONs, pré-requisitos, etapas, mídia, verificação por item, riscos e pendências reais. Quando houver `manifesto-assets.json`, inclua uma seção “mapeamento de mídia aprovada” com peça, arquivo local e seção/widget de destino. Adapte aos arquivos efetivamente criados; não cite saídas inexistentes.
+6. Apresente caminhos e status: gerado localmente, validado localmente, dependente de plugin, não importado, ou erro. Se não houver acesso à pasta do toolkit, pergunte o destino ou entregue conteúdo no chat quando viável. Não acesse o painel, instale plugins, importe, envie mídia ou publique. A importação é realizada pelo usuário segundo o manual, ou em etapa separada com `nl-wordpress-elementor-import` e autorização explícita.
+
+## Exemplo
+“Use minha copy e mockups aprovados para gerar Início, Sobre e Contato em JSON Elementor e lote SynapseWP para páginas novas em rascunho. Salve no projeto e escreva um manual de importação manual; não acesse meu WordPress.”
+
+
